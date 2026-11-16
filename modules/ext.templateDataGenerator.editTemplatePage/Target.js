@@ -228,7 +228,7 @@ Target.prototype.replaceTemplateData = function ( newTemplateData ) {
 			}
 		}
 
-		if ( this.originalWikitext.slice( -1 ) !== '\n' ) {
+		if ( !this.originalWikitext.endsWith( '\n' ) ) {
 			templateDataOutput = '\n' + templateDataOutput;
 		}
 	}
