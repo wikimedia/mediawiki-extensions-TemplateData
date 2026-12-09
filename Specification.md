@@ -2,10 +2,10 @@
 
 ## Living Standard
 
-**This version**  
+**This version**
 https://phabricator.wikimedia.org/diffusion/ETDA/browse/master/Specification.md
 
-**Editors**  
+**Editors**
 Timo Tijhof, Trevor Parscal, James D. Forrester, Marielle Volz, Moriel Schottlender, C.Scott Ananian, eranroz, Adam Wight
 
 ***
