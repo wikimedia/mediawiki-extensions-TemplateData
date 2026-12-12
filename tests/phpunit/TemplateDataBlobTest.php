@@ -1556,4 +1556,33 @@ HTML
 		$this->assertSame( $linedExpected, $linedActual );
 	}
 
+	/**
+	 * @covers \MediaWiki\Extension\TemplateData\TemplateDataHtmlFormatter
+	 */
+	public function testGetHtmlAliasesAreNotConverted() {
+		$t = TemplateDataBlob::newFromJSON( $this->db, json_encode( [ 'params' => [
+			'测试-Hans' => [ 'aliases' => [ '測試-Hant' ] ],
+		] ] ) );
+		$localizer = new class implements MessageLocalizer {
+
+			public function msg( $key, ...$params ) {
+				return new RawMessage( "($key)" );
+			}
+
+		};
+		$formatter = new TemplateDataHtmlFormatter(
+			$this->getServiceContainer()->getLinkRenderer(),
+			$localizer
+		);
+		$html = $formatter->getHtml( $t, Title::makeTitle( NS_TEMPLATE, 'Test/doc' ) );
+
+		$services = $this->getServiceContainer();
+		$converter = $services->getLanguageConverterFactory()
+			->getLanguageConverter( $services->getLanguageFactory()->getLanguage( 'zh' ) );
+		$converted = $converter->convertTo( $html, 'zh-hans' );
+
+		$this->assertStringContainsString( '>测试-Hans<', $converted );
+		$this->assertStringContainsString( '>測試-Hant<', $converted, 'alias must keep its own variant' );
+	}
+
 }
