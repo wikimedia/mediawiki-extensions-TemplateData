@@ -21,6 +21,7 @@ function Dialog( config ) {
 
 	this.model = null;
 	this.modified = false;
+	this.originalOutput = null;
 	this.language = null;
 	this.availableLanguages = [];
 	this.selectedParamKey = '';
@@ -443,7 +444,9 @@ Dialog.prototype.onModelChangeProperty = function ( paramKey, prop, value ) {
  * Respond to a change in the model
  */
 Dialog.prototype.onModelChange = function () {
-	this.modified = true;
+	// Compare with the state the dialog opened with, so undoing all
+	// changes disables the "Apply" button again
+	this.modified = !OO.compare( this.model.outputTemplateData(), this.originalOutput );
 	this.updateActions();
 };
 
@@ -1277,6 +1280,8 @@ Dialog.prototype.getSetupProcess = function ( data ) {
 			// The dialog must be supplied with a reference to a model
 			this.model = data.model;
 			this.modified = false;
+			// Deep copy, because the output shares arrays with the model
+			this.originalOutput = OO.copy( this.model.outputTemplateData() );
 
 			// Hide the panels and display a spinner
 			this.$spinner.show();
