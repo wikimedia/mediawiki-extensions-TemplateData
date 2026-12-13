@@ -767,6 +767,41 @@ QUnit.test( 'TemplateData sourceHandler adding default format', ( assert ) => {
 		} );
 } );
 
+QUnit.test( 'Emptied string properties are removed from the output', ( assert ) => {
+	const sourceHandler = new SourceHandler(),
+		wikitext = '<templatedata>{' +
+			'"params": {' +
+				'"filled": {' +
+					'"default": "Some default",' +
+					'"autovalue": "{{subst:CURRENTMONTHNAME}}"' +
+				'},' +
+				'"empty": {' +
+					'"default": "",' +
+					'"autovalue": ""' +
+				'}' +
+			'}' +
+		'}</templatedata>';
+
+	return sourceHandler.buildModel( wikitext )
+		.then( ( model ) => {
+			[ 'filled', 'empty' ].forEach( ( key ) => {
+				model.setParamProperty( key, 'default', '' );
+				model.setParamProperty( key, 'autovalue', '' );
+			} );
+			const params = JSON.parse( JSON.stringify( model.outputTemplateData() ) ).params;
+			assert.deepEqual(
+				params.filled,
+				{},
+				'Values the user emptied are removed'
+			);
+			assert.deepEqual(
+				params.empty,
+				{ default: '', autovalue: '' },
+				'Values that were empty before stay, so the diff stays clean'
+			);
+		} );
+} );
+
 QUnit.test( 'Duplicate parameter names', ( assert ) => {
 	const model = new Model();
 	model.addParam( 'color' );

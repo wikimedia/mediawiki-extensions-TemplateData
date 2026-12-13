@@ -1056,16 +1056,23 @@ Model.prototype.outputTemplateData = function () {
 							// Check if this should be displayed with language object or directly as string
 							if ( this.isOutputInLanguageObject( compareOrig || {}, normalizedValue ) ) {
 								result.params[ name ][ prop ] = normalizedValue;
+							} else if ( normalizedValue[ defaultLang ] === undefined && compareOrig === '' ) {
+								// Keep a value that was already empty, to avoid a dirty diff
+								result.params[ name ][ prop ] = '';
 							} else {
 								// Store only one language as a string
 								result.params[ name ][ prop ] = normalizedValue[ defaultLang ];
 							}
 						} else if ( this.params[ key ][ prop ] ||
-							// Add empty strings only if the property existed before (empty or not)
-							compareOrig !== undefined
+							// Keep an empty string only if it was already empty, to avoid a dirty diff
+							compareOrig === ''
 						) {
 							// Set up the result
 							result.params[ name ][ prop ] = this.params[ key ][ prop ];
+						} else {
+							// The user emptied the value, so remove it, like the
+							// properties with languages above
+							delete result.params[ name ][ prop ];
 						}
 					}
 					break;
