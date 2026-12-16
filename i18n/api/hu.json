@@ -2,6 +2,7 @@
 	"@metadata": {
 		"authors": [
 			"Bencemac",
+			"Dj",
 			"Tacsipacsi",
 			"Urbalazs"
 		]
@@ -9,6 +10,8 @@
 	"apihelp-templatedata-summary": "A TemplateData kiterjesztés által tárolt adatok lekérdezése.",
 	"apihelp-templatedata-example-1": "[[Template:Foobar]] sablonadatainak visszaadása eredményekkel, ha a sablon nem létezik, vagy létezik ugyan, de nincs sablonadata",
 	"apihelp-templatedata-example-2": "[[Template:Phabricator]] sablonadatainak visszaadása eredmények nélkül, ha a sablon nem létezik, vagy létezik ugyan, de nincs sablonadata",
+	"apihelp-templatedata-param-includeMissingTitles": "A címek adatainak visszaadása akkor is, ha a hozzájuk tartozó lapok nem léteznek, vagy nem tartalmaznak sablonadatokat. Alapértelmezés szerint csak azok a címek kerülnek visszaadásra, amelyekhez létező, sablonadatokat tartalmazó lap tartozik.",
+	"apihelp-templatedata-param-doNotIgnoreMissingTitles": "A címek adatainak visszaadása akkor is, ha a hozzájuk tartozó lapok nem léteznek, vagy nem tartalmaznak sablonadatokat. Alapértelmezés szerint (a visszafelé kompatibilitás érdekében) csak azok a címek kerülnek visszaadásra, amelyekhez létező, sablonadatokat tartalmazó lap tartozik.",
 	"apihelp-templatedata-param-lang": "Lokalizált értékek visszaadása ezen a nyelven. Alapértelmezetten minden elérhető fordítást visszaad az API.",
 	"apierror-templatedata-corrupt": "A(z) #$1 lap hibás TemplateDatát tartalmaz: $2",
 	"apiwarn-templatedata-deprecation-format": "Az alapértelmezett formátum <kbd>jsonfm</kbd>-re fog változni a jövőben. Add meg a <kbd>format=json</kbd>-t explicit módon."
