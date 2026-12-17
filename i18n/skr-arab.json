@@ -2,7 +2,8 @@
 	"@metadata": {
 		"authors": [
 			"Mehtab ahmed",
-			"Saraiki"
+			"Saraiki",
+			"Tauqeerkhansurani"
 		]
 	},
 	"templatedata-doc-param-default": "پہلے کنوں طے تھیا ہویا",
@@ -54,8 +55,13 @@
 	"templatedata-modal-title-paramorder": "ترتیب پیرامیٹر",
 	"templatedata-modal-title-templatedesc": "وضاحت سانچہ ($1)",
 	"templatedata-category-browser-header": "ونکیاں",
+	"templatedata-category-switch-label": "سب توں اُتلی ونکی:",
+	"templatedata-category-rootcat": "سانچے",
 	"templatedata-category-switch-button": "براؤز",
+	"templatedata-category-column-empty": "[[$1]] وچ کوئی سانچہ یا ذیلی ونکی کائنی ملی",
 	"templatedata-category-browser-loadmore": "ٻئے لوڈ کرو",
+	"templatedata-category-column-error": "غلطی تھئی",
+	"templatedata-category-use-template": "ایہ سانچہ ورتو",
 	"templatedata-category-categories": "ٻیاں ونکیاں",
 	"templatedata-category-no-cats": "کوئی وی کائنی۔"
 }
