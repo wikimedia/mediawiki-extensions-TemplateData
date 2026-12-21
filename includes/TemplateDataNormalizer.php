@@ -37,7 +37,7 @@ class TemplateDataNormalizer {
 			$this->normaliseInterfaceText( $setObj->label );
 		}
 
-		foreach ( $data->params as $param ) {
+		foreach ( $data->params as $paramName => $param ) {
 			if ( isset( $param->inherits ) && isset( $data->params->{ $param->inherits } ) ) {
 				$parent = $data->params->{ $param->inherits };
 				foreach ( $parent as $key => $value ) {
@@ -49,11 +49,11 @@ class TemplateDataNormalizer {
 				}
 				unset( $param->inherits );
 			}
-			$this->normalizeParameter( $param );
+			$this->normalizeParameter( $paramName, $param );
 		}
 	}
 
-	private function normalizeParameter( stdClass $paramObj ): void {
+	private function normalizeParameter( string $paramName, stdClass $paramObj ): void {
 		$paramObj->label ??= null;
 		$paramObj->description ??= null;
 		$paramObj->required ??= false;
@@ -72,10 +72,15 @@ class TemplateDataNormalizer {
 		$this->normaliseInterfaceText( $paramObj->example );
 
 		foreach ( $paramObj->aliases as &$alias ) {
-			if ( is_int( $alias ) ) {
-				$alias = (string)$alias;
-			}
+			// Integer aliases must be normalized to match the string keys in the "params" map
+			$alias = trim( (string)$alias );
 		}
+		// Drop duplicate aliases
+		$paramObj->aliases = array_values( array_unique( array_filter(
+			$paramObj->aliases,
+			// Drop empty aliases and aliases that just repeat the original parameter name
+			static fn ( $alias ) => $alias !== '' && $alias !== trim( $paramName )
+		) ) );
 
 		// Map deprecated types to newer versions
 		if ( isset( self::DEPRECATED_PARAMETER_TYPES[$paramObj->type] ) ) {

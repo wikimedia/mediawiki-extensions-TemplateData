@@ -834,6 +834,12 @@ Dialog.prototype.onParamPropertyInputChange = function ( propName, value ) {
 		value = selected ? selected.getData() : prop.default;
 	} else if ( prop.type === 'array' ) {
 		value = propInput.getValue();
+		if ( propName === 'aliases' ) {
+			const paramName = this.propInputs.name.getValue().trim();
+			value = value.map( ( a ) => a.trim() )
+				// Drop empty aliases and aliases that just repeat the original parameter name
+				.filter( ( a ) => a && a !== paramName );
+		}
 	}
 
 	if ( propName === 'type' ) {
@@ -841,6 +847,7 @@ Dialog.prototype.onParamPropertyInputChange = function ( propName, value ) {
 	}
 
 	if ( propName === 'name' ) {
+		value = value.trim();
 		const invalid = !value || prop.restrict.test( value );
 		const changed = value !== this.selectedParamKey;
 		if ( invalid ) {
@@ -1024,7 +1031,7 @@ Dialog.prototype.changeParamPropertyInput = function ( paramKey, propName, value
 			value = value || [];
 			propInput.setValue( value.map(
 				// TagMultiselectWidget accepts nothing but strings or objects with a .data property
-				( v ) => v && v.data ? v : String( v )
+				( v ) => v && v.data ? v : String( v ).trim()
 			) );
 			break;
 		default:

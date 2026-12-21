@@ -34,4 +34,27 @@ class TemplateDataNormalizerTest extends MediaWikiUnitTestCase {
 		];
 	}
 
+	/**
+	 * @dataProvider provideAliases
+	 */
+	public function testAliaseSanitization( array $aliases, array $expected ) {
+		$normalizer = new TemplateDataNormalizer( 'qqx' );
+		$data = (object)[
+			'params' => (object)[
+				'paramName' => (object)[ 'aliases' => $aliases ],
+			]
+		];
+		$normalizer->normalize( $data );
+		$this->assertSame( $expected, $data->params->paramName->aliases );
+	}
+
+	public static function provideAliases() {
+		return [
+			'empty' => [ [], [] ],
+			'same as the name' => [ [ 'paramName' ], [] ],
+			'duplicate' => [ [ 'alias', 'alias' ], [ 'alias' ] ],
+			'trimming' => [ [ ' alias', 'alias ', ' paramName ' ], [ 'alias' ] ],
+		];
+	}
+
 }
