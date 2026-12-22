@@ -8,6 +8,7 @@ use MediaWiki\EditPage\EditPage;
 use MediaWiki\Hook\EditPage__showEditForm_initialHook;
 use MediaWiki\Html\Html;
 use MediaWiki\Linker\LinkRenderer;
+use MediaWiki\MainConfigNames;
 use MediaWiki\Output\Hook\OutputPageBeforeHTMLHook;
 use MediaWiki\Output\OutputPage;
 use MediaWiki\Page\PageProps;
@@ -65,7 +66,7 @@ class Hooks implements
 	 * registered by the UniversalLanguageSelector extension or the VisualEditor extension.
 	 */
 	public function onResourceLoaderRegisterModules( ResourceLoader $resourceLoader ): void {
-		$resourceModules = $resourceLoader->getConfig()->get( 'ResourceModules' );
+		$resourceModules = $resourceLoader->getConfig()->get( MainConfigNames::ResourceModules );
 		$name = 'jquery.uls.data';
 		if ( !isset( $resourceModules[$name] ) && !$resourceLoader->isModuleRegistered( $name ) ) {
 			$resourceLoader->register( [
