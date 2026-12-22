@@ -9,8 +9,6 @@ const DataModule = require( 'ext.templateDataGenerator.data' ),
 
 QUnit.module( 'ext.templateData', QUnit.newMwEnvironment() );
 
-const resultDescCurrLang = {};
-const resultDescMockLang = {};
 const currLanguage = mw.config.get( 'wgContentLanguage' ) || 'en';
 const originalWikitext = 'Some text here that is not templatedata information.' +
 	'<templatedata>' +
@@ -63,9 +61,10 @@ const originalWikitext = 'Some text here that is not templatedata information.' 
 	'Trailing text at the end.';
 
 // Prepare description language objects
-resultDescCurrLang[ currLanguage ] = 'Some string here in ' + currLanguage + ' language.';
-resultDescMockLang.blah = 'Some string here in blah language.';
-const resultDescBothLang = Object.assign( {}, resultDescCurrLang, resultDescMockLang );
+const resultDescCurrLang = { [ currLanguage ]: 'Some string here in ' + currLanguage + ' language.' };
+const resultDescMockLang = { blah: 'Some string here in blah language.' };
+const resultDescBothLang = { ...resultDescCurrLang, ...resultDescMockLang };
+
 const finalJsonParams = {
 	user: {
 		label: 'Username',
@@ -430,9 +429,7 @@ QUnit.test( 'TemplateData model', ( assert ) => {
 				property: 'description',
 				language: currLanguage,
 				value: resultDescCurrLang[ currLanguage ],
-				result: Object.assign( {}, paramAddTest[ 0 ].result, {
-					description: resultDescCurrLang
-				} ),
+				result: { ...paramAddTest[ 0 ].result, description: resultDescCurrLang },
 				msg: 'Adding description in current language.'
 			},
 			{
@@ -440,9 +437,9 @@ QUnit.test( 'TemplateData model', ( assert ) => {
 				property: 'description',
 				language: 'blah',
 				value: resultDescMockLang.blah,
-				result: Object.assign( {}, paramAddTest[ 0 ].result, {
-					description: Object.assign( {}, resultDescCurrLang, resultDescMockLang )
-				} ),
+				result: { ...paramAddTest[ 0 ].result,
+					description: { ...resultDescCurrLang, ...resultDescMockLang }
+				},
 				msg: 'Adding description in mock language.'
 			},
 			{
@@ -461,28 +458,24 @@ QUnit.test( 'TemplateData model', ( assert ) => {
 				property: 'description',
 				language: 'blah',
 				value: '',
-				result: Object.assign( {}, paramAddTest[ 1 ].result, {
-					description: { blah: '' }
-				} ),
+				result: { ...paramAddTest[ 1 ].result, description: { blah: '' } },
 				msg: 'Adding empty description in mock language.'
 			},
 			{
 				key: 'newParam3',
 				property: 'deprecated',
 				value: true,
-				result: Object.assign( {}, paramAddTest[ 2 ].result, {
-					deprecated: true
-				} ),
+				result: { ...paramAddTest[ 2 ].result, deprecated: true },
 				msg: 'Adding deprecated property (boolean).'
 			},
 			{
 				key: 'newParam3',
 				property: 'deprecatedValue',
 				value: 'This is deprecated.',
-				result: Object.assign( {}, paramAddTest[ 2 ].result, {
+				result: { ...paramAddTest[ 2 ].result,
 					deprecated: true,
 					deprecatedValue: 'This is deprecated.'
-				} ),
+				},
 				msg: 'Adding deprecated property (string).'
 			}
 		];
