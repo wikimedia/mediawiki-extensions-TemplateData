@@ -1,0 +1,15 @@
+{
+	"@metadata": {
+		"authors": [
+			"Tauqeerkhansurani"
+		]
+	},
+	"apihelp-templatedata-summary": "TemplateData ایکسٹینشن ولوں محفوظ کیتا گیا ڈیٹا منگو۔",
+	"apihelp-templatedata-example-1": "[[Template:Foobar]] کیتے TemplateData واپس کرو، نتائج نال جے سانچہ موجود کائنی یا موجود ہے پر ایندے کول TemplateData کائنی",
+	"apihelp-templatedata-example-2": "[[Template:Phabricator]] کیتے TemplateData واپس کرو، بغیر نتائج دے جے سانچہ موجود کائنی یا موجود ہے پر ایندے کول TemplateData کائنی",
+	"apihelp-templatedata-param-includeMissingTitles": "عنواناں بارے ڈیٹا واپس کرو بھانویں او گم ہوون یا ایہناں کول TemplateData نہ ہووے۔ بطور ڈیفالٹ عنوان صرف تݙاں واپس کیتے ویندن جݙاں او موجود ہوون اتے ایہناں کول TemplateData ہووے۔",
+	"apihelp-templatedata-param-doNotIgnoreMissingTitles": "عنواناں بارے ڈیٹا واپس کرو بھانویں او گم ہوون یا ایہناں کول TemplateData نہ ہووے۔ بطور ڈیفالٹ (پچھلی مطابقت کیتے) عنوان صرف تݙاں واپس کیتے ویندن جݙاں او موجود ہوون اتے ایہناں کول TemplateData ہووے۔",
+	"apihelp-templatedata-param-lang": "ایں زبان وچ مقامی قدراں واپس کرو۔ طے شدہ طور تے سارے دستیاب ترجمے واپس کیتے ویندن۔",
+	"apierror-templatedata-corrupt": "صفحہ #$1 templatedata وچ غلط ڈیٹا ہے: $2",
+	"apiwarn-templatedata-deprecation-format": "ڈیفالٹ آؤٹ پٹ فارمیٹ آئندہ وچ <kbd>jsonfm</kbd> وچ بدل ویسی۔ مہربانی کر تے <kbd>format=json</kbd> واضح طور تے متعین کرو۔"
+}
